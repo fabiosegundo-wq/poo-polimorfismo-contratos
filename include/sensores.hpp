@@ -14,8 +14,8 @@ public:
         return true;
     }
     bool emAlerta() const override {
-        // TODO: substituir o marcador pelo comportamento contratado.
-        return false;
+        // Nivel baixo: alerta abaixo de 20 %.
+        return valor_ < 20.0;
     }
 };
 
@@ -31,8 +31,8 @@ public:
         return true;
     }
     bool emAlerta() const override {
-        // TODO: substituir o marcador pelo comportamento contratado.
-        return false;
+        // Temperatura alta: alerta acima de 45 C.
+        return valor_ > 45.0;
     }
 };
 
