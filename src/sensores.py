@@ -45,8 +45,8 @@ class SensorNivel(Sensor):
         return True
 
     def em_alerta(self):
-        # TODO: substituir o marcador pelo comportamento contratado.
-        return False
+        # Nivel baixo: alerta abaixo de 20 %.
+        return self._valor < 20
 
 
 class SensorTemperatura(Sensor):
@@ -67,8 +67,8 @@ class SensorTemperatura(Sensor):
         return True
 
     def em_alerta(self):
-        # TODO: substituir o marcador pelo comportamento contratado.
-        return False
+        # Temperatura alta: alerta acima de 45 C.
+        return self._valor > 45
 
 
 class SensorPressao(Sensor):
