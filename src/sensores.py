@@ -83,9 +83,12 @@ class SensorPressao(Sensor):
         return "bar"
 
     def atualizar(self, leitura):
-        # TODO ETAPA 02: validar antes de alterar o estado.
-        return False
+        # Valida antes de guardar: rejeicao preserva a ultima leitura aceita.
+        if not isfinite(leitura) or leitura < 0 or leitura > 10:
+            return False
+        self._valor = leitura
+        return True
 
     def em_alerta(self):
-        # TODO: substituir o marcador pelo comportamento contratado.
-        return False
+        # Pressao alta: alerta estritamente acima de 8 bar.
+        return self._valor > 8
